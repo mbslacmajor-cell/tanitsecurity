@@ -21,32 +21,31 @@ Le serveur fonctionne seul, **même quand le PC est éteint** :
 ## 1. Créer le dépôt GitHub (5 min)
 
 1. Créez un compte sur https://github.com, puis **New repository**.
-2. Nom : `tanit-gess`. Cochez **Private**.
+2. Nom : `tanitsecurity`. Cochez **Private**.
 3. Cliquez **Add file → Upload files**.
 4. Glissez **tout le contenu** de ce dossier (`netlify/`, `public/`, `outils/`, `netlify.toml`, `package.json`, `package-lock.json`, `README.md`, `.gitignore`).
 5. Validez avec **Commit changes**.
 
-> Ne publiez jamais le fichier `.env` : c'est la clé secrète.
+> Ne publiez jamais votre clé sur GitHub.
 
 ## 2. Publier sur Netlify (5 min)
 
 1. Créez un compte sur https://app.netlify.com en choisissant **« Sign up with GitHub »**.
-2. Cliquez **Add new site → Import an existing project → GitHub**, puis choisissez `tanit-gess`.
+2. Cliquez **Add new site → Import an existing project → GitHub**, puis choisissez `tanitsecurity`.
 3. Laissez les réglages proposés : ils sont lus dans `netlify.toml`. Cliquez **Deploy**.
-4. Ajoutez la clé secrète :
-   - allez dans **Site configuration → Environment variables → Add a variable** ;
-   - Clé : `TANIT_CLE` ;
-   - Valeur : un mot de passe long, par exemple `Tanit-2026-xxxxxxxx`. Notez-le.
-5. Allez dans **Deploys → Trigger deploy → Deploy site** pour que la clé soit prise en compte.
-6. Renommez le site dans **Site configuration → Change site name**, par exemple `tanit-gess`. L'adresse devient **https://tanit-gess.netlify.app**.
+4. Renommez le site dans **Site configuration → Change site name**, par exemple `tanit-gess`. L'adresse devient **https://tanit-gess.netlify.app**.
 
-Pour vérifier : ouvrez `https://tanit-gess.netlify.app/api/ping`. La page doit afficher `{"ok":true,...}`.
+**Aucune clé à configurer sur Netlify** (rien de payant) : la clé est choisie dans le logiciel PC.
+La **première** clé envoyée au serveur (12 caractères minimum) devient définitivement sa clé ; toute autre clé est ensuite refusée.
+Branchez donc le PC **juste après** la mise en ligne.
+
+Pour vérifier : ouvrez `https://tanit-gess.netlify.app/api/ping`. La page doit afficher `"serveur":"ok"`.
 
 ## 3. Brancher le logiciel PC
 
 Dans TANIT-GESS 2.0 :
 1. Cliquez **🌐 Serveur**.
-2. Saisissez l'adresse `https://tanit-gess.netlify.app` et la clé.
+2. Saisissez l'adresse `https://tanit-gess.netlify.app` et **votre clé** (choisissez-la : 12 caractères minimum, lettres et chiffres — notez-la bien).
 3. Cochez la case d'activation, cliquez **Tester**, puis **Enregistrer et synchroniser**.
 
 Ensuite, tout est automatique :
@@ -80,6 +79,5 @@ La limite est de 2 Go par fichier dans les Releases. Remplacez ensuite `VOTRE-CO
 
 ```
 npm install
-set TANIT_CLE=test-cle-123      (Windows)   |   export TANIT_CLE=test-cle-123   (Linux/Mac)
 node outils/serveur_local.mjs   →  http://localhost:8899
 ```
